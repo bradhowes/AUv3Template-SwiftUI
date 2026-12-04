@@ -1,7 +1,9 @@
 #pragma once
 
+#import <Accelerate/Accelerate.h>
 #import <AudioToolbox/AudioToolbox.h>
 #import <string>
+#import <vector>
 #import <swift/bridging>
 
 #import <DSPHeaders/EventProcessor.hpp>
@@ -52,7 +54,8 @@ public:
    */
   inline void setRenderingFormat(NSInteger busCount, AVAudioFormat* _Nonnull format,
                                  AUAudioFrameCount maxFramesToRender) {
-    super::setRenderingFormat(busCount, format, maxFramesToRender);
+    super::setRenderingFormat(busCount, format, maxFramesToRender, 0.050);
+    gainValues_.resize(maxFramesToRender);
   }
 
   /**
@@ -99,15 +102,31 @@ public:
 
   /**
    Entry point for rendering processing of this kernel.
+
+   When enabled, parameters can ramp in `EventProcessor` to eliminate audio glitches or "pops'. When ramping, each
+   `gain_.rampingFrameValue()` is meant to be used for all channels at the same frame index. One could increment a frame
+   index over the frameCount range and then inside the loop iterate over the channels in order to use the same gain value.
+   Here, we instead fill an array with the results from `gain_.rampingFrameValue()` and then do a vectored multiply of the
+   input samples with the gain array to generate the output samples.
+
+   When the host renders without a `pullInputBlock`, `EventProcessor` passes input buffers whose pointers are all null.
+   There is nothing to scale in that case, so the output is silence.
    */
   void doRendering(DSPHeaders::BusBuffers ins, DSPHeaders::BusBuffers outs, AUAudioFrameCount frameCount) noexcept {
-    auto gain = gain_.frameValue();
+    if (ins.size() == 0 || ins[0] == nullptr) [[unlikely]] {
+      outs.clear(frameCount);
+      return;
+    }
+
+    for (auto frameIndex = 0; frameIndex < frameCount; ++frameIndex) {
+      gainValues_[frameIndex] = gain_.rampingFrameValue();
+    }
+
     for (auto channelIndex = 0; channelIndex < ins.size(); ++channelIndex) {
-      auto in = ins[channelIndex];
-      auto out = outs[channelIndex];
-      for (auto frameIndex = 0; frameIndex < frameCount; ++frameIndex) {
-        out[frameIndex] = in[frameIndex] * gain;
-      }
+      vDSP_vmul(ins[channelIndex], 1,
+                gainValues_.data(), 1,
+                outs[channelIndex], 1,
+                frameCount);
     }
   }
 
@@ -158,6 +177,7 @@ private:
   __NAME___Kernel(const __NAME___Kernel&) = delete;
 
   DSPHeaders::Parameters::Float gain_{__NAME___ParameterAddress::gain};
+  std::vector<AUValue> gainValues_{};
 
   std::string name_;
 };
