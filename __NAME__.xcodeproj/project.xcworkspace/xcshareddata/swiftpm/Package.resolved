@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/bradhowes/auv3-support",
       "state" : {
-        "revision" : "19067a3344dfe844ef729da1d0336f4c3b0066ba",
-        "version" : "3.1.0"
+        "revision" : "09f8307c94b6c8849add4176e22ebc6d653c568c",
+        "version" : "3.1.2"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/bradhowes/AUv3Controls",
       "state" : {
-        "revision" : "90236af17ac328a822a9654a60cc67178b0e0143",
-        "version" : "1.2.0"
+        "revision" : "1836a80c182cf9b046d0b463f9ff24f777fb8ef4",
+        "version" : "1.2.1"
       }
     },
     {

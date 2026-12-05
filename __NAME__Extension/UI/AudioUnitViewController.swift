@@ -1,3 +1,4 @@
+import __NAME__UI
 import AUv3Component
 import AUv3Shared
 import Combine
@@ -23,9 +24,16 @@ struct ViewControllerFactory: HostingControllerFactory {
     else {
       fatalError("failed to get gain parameter")
     }
-    return .init(rootView: .init(gain: gain) { [weak audioUnit] in
+    let host = AUv3HostingController(rootView: AUMainView(gain: gain) { [weak audioUnit] in
       audioUnit?.clearCurrentPresetIfFactoryPreset()
     })
+#if os(macOS)
+    // By default the hosting view adds constraints for the ideal size of its content. AUMainView adapts to whatever
+    // space it is given, so its ideal size is tiny, and those constraints cause the view to hug its content instead of
+    // filling the space offered by the host. Without them, the view fills the host's area and centers its controls.
+    host.sizingOptions = []
+#endif
+    return host
   }
 }
 

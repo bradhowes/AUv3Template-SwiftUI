@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BD022F4230C4D407004FBACB /* __NAME__UI in Frameworks */ = {isa = PBXBuildFile; productRef = BD022F4130C4D407004FBACB /* __NAME__UI */; };
 		BD2E611B2F29333A00B0A560 /* AUv3Controls in Frameworks */ = {isa = PBXBuildFile; productRef = BD2E611A2F29333A00B0A560 /* AUv3Controls */; };
 		BD33C9F42E36C739003EE137 /* DSPHeaders in Frameworks */ = {isa = PBXBuildFile; productRef = BD33C9F32E36C739003EE137 /* DSPHeaders */; };
 		BD33C9F72E36C76B003EE137 /* AUv3Component in Frameworks */ = {isa = PBXBuildFile; productRef = BD33C9F62E36C76B003EE137 /* AUv3Component */; };
@@ -144,6 +145,7 @@
 			files = (
 				BDF59A162E2852430093A134 /* AUv3Controls in Frameworks */,
 				BD33C9F42E36C739003EE137 /* DSPHeaders in Frameworks */,
+				BD022F4230C4D407004FBACB /* __NAME__UI in Frameworks */,
 				BD33C9FF2E36C777003EE137 /* AUv3Shared in Frameworks */,
 				BD33C9FD2E36C777003EE137 /* AUv3Component in Frameworks */,
 				BDF59AE62E2990DD0093A134 /* DSPHeaders in Frameworks */,
@@ -285,6 +287,7 @@
 				BD33C9F32E36C739003EE137 /* DSPHeaders */,
 				BD33C9FC2E36C777003EE137 /* AUv3Component */,
 				BD33C9FE2E36C777003EE137 /* AUv3Shared */,
+				BD022F4130C4D407004FBACB /* __NAME__UI */,
 			);
 			productName = __NAME__Extension;
 			productReference = BDF599B52E284D640093A134 /* __NAME__Extension.appex */;
@@ -329,6 +332,7 @@
 				BDF59A172E2852720093A134 /* XCRemoteSwiftPackageReference "AUv3Controls" */,
 				BD33C9F22E36C739003EE137 /* XCRemoteSwiftPackageReference "DSPHeaders" */,
 				BD33C9F52E36C750003EE137 /* XCRemoteSwiftPackageReference "auv3-support" */,
+				BD022F4030C4D407004FBACB /* XCLocalSwiftPackageReference "__NAME__UI" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BDF5997A2E284D630093A134 /* Products */;
@@ -921,6 +925,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		BD022F4030C4D407004FBACB /* XCLocalSwiftPackageReference "__NAME__UI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = __NAME__UI;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		BD33C9F22E36C739003EE137 /* XCRemoteSwiftPackageReference "DSPHeaders" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -949,6 +960,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		BD022F4130C4D407004FBACB /* __NAME__UI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = __NAME__UI;
+		};
 		BD2E611A2F29333A00B0A560 /* AUv3Controls */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = BDF59A172E2852720093A134 /* XCRemoteSwiftPackageReference "AUv3Controls" */;
