@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/bradhowes/AUv3Controls",
       "state" : {
-        "revision" : "e67ded7e513f4820ab40ae9244f228a28709fc1c",
-        "version" : "0.27.0"
+        "revision" : "90236af17ac328a822a9654a60cc67178b0e0143",
+        "version" : "1.2.0"
       }
     },
     {
