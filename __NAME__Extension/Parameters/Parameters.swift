@@ -5,13 +5,10 @@ import AUv3Component
  Definitions for the runtime parameters of the DSP kernel.
  */
 public final class Parameters: NSObject, ParameterSource {
+  public typealias Address = __NAME___ParameterAddress
 
-  /// Array of AUParameter entities created from ParameterAddress value definitions.
-  public let parameters: [AUParameter] = __NAME___ParameterAddress.allCases.map {
-    $0.parameterDefinition.parameter
-  }
-
-  /// Array of 2-tuple values that pair a factory preset name and its definition
+  /// Array of 2-tuple values that pair a factory preset name and its definition. The order they appear here will be the
+  /// order they are seen in the UI. Each one has a unique ID which is their index in this array (see `factoryPresets)
   public let factoryPresetValues: [(name: String, preset: Preset)] = [
     (name: "Default", preset: .init(gain: 0.34)),
     (name: "None", preset: .init(gain: 0.0)),
@@ -24,23 +21,40 @@ public final class Parameters: NSObject, ParameterSource {
     factoryPresetValues.enumerated().map { .init(number: $0.0, name: $0.1.name ) }
   }
 
-  /// AUParameterTree created with the parameter definitions for the audio unit
+  /// `AUParameterTree` created with the parameter definitions for the audio unit. Always fetch AUParameter nodes
+  /// from this.
   public let parameterTree: AUParameterTree
 
   /**
    Create a new AUParameterTree for the defined kernel parameters.
    */
   override public init() {
-    parameterTree = AUParameterTree.createTree(withChildren: parameters)
+    let definitions: [ParameterDefinition] = [
+      .defFloat("gain", localized: "Gain", address: Address.gain, range: 0.0...1.0, unit: .generic)
+    ]
+    parameterTree = AUParameterTree.createTree(withChildren: definitions.map(\.parameter))
     super.init()
     installParameterValueFormatter()
   }
 }
 
-/// Provide easy access to the parameter(s) by attribute name
-extension ParameterSource {
-  /// Obtain the gain parameter
-  public var gain: AUParameter { parameters[.gain] }
+extension Parameters {
+
+  /**
+   Obtain the AUParameter entry from the parameter tree for the given
+
+   - parameter address: the unique id for the paramter
+   - returns: `AUParamter` for the given index. Note: raises a runtime exception if there is no node for the given address.
+   */
+  public subscript(_ address: Address) -> AUParameter {
+    guard let parameter = parameterTree.parameter(withAddress: address.rawValue) else {
+      fatalError("Missing parameter for address \(address.rawValue)")
+    }
+    return parameter
+  }
+
+  /// - returns: the `gain` AUParameter node
+  public var gain: AUParameter { self[.gain] }
 }
 
 extension Parameters {
@@ -51,16 +65,6 @@ extension Parameters {
     if preset.number >= 0 {
       setValues(factoryPresetValues[preset.number].preset)
     }
-  }
-
-  /**
-   Access an AUParameter via its address.
-
-   - parameter address: the address to look for
-   - returns: the AUParameter that was found
-   */
-  public subscript(address: __NAME___ParameterAddress) -> AUParameter {
-    parameterTree.parameter(withAddress: address.parameterAddress) ?? missingParameter
   }
 
   private func installParameterValueFormatter() {
@@ -80,8 +84,6 @@ extension Parameters {
    AudioUnit.
    */
   public func setValues(_ preset: Preset) { gain.value = preset.gain }
-
-  private var missingParameter: AUParameter { fatalError() }
 }
 
 extension AUParameter: @retroactive AUParameterFormatting {

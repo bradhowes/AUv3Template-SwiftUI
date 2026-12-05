@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/bradhowes/auv3-support",
       "state" : {
-        "revision" : "4ee2d72fe0cdcc765ccf41123f84e4cd38c2b8db",
-        "version" : "3.0.0"
+        "revision" : "19067a3344dfe844ef729da1d0336f4c3b0066ba",
+        "version" : "3.1.0"
       }
     },
     {

@@ -23,7 +23,9 @@ struct ViewControllerFactory: HostingControllerFactory {
     else {
       fatalError("failed to get gain parameter")
     }
-    return .init(rootView: .init(gain: gain))
+    return .init(rootView: .init(gain: gain) { [weak audioUnit] in
+      audioUnit?.clearCurrentPresetIfFactoryPreset()
+    })
   }
 }
 
@@ -33,6 +35,15 @@ struct ViewControllerFactory: HostingControllerFactory {
  */
 @MainActor
 class AudioUnitViewController: AudioUnitViewControllerBase<ViewControllerFactory>, AUAudioUnitFactory {
+
+  override func viewDidLoad() {
+    super.viewDidLoad()
+    // The audio unit can be installed before the view is loaded. Reassigning it lets the base controller configure its
+    // SwiftUI view in that case.
+    if let audioUnit {
+      self.audioUnit = audioUnit
+    }
+  }
 
   /**
    Entry point for creating a new AUv3 component. Satisfies `AUAudioUnitFactory` protocol requirement.

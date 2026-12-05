@@ -10,8 +10,17 @@ struct AUMainView: View {
   let knobWidth: CGFloat = 160
   @Environment(\.colorScheme) var colorScheme
 
-  init(gain: AUParameter) {
-    self.gainStore = Store(initialState: KnobFeature.State(parameter: gain)) { KnobFeature() }
+  /**
+   Create the view.
+
+   - parameter gain: the gain parameter to control
+   - parameter userChangedValue: closure to invoke when the user changes a parameter value with a control
+   */
+  init(gain: AUParameter, userChangedValue: @escaping () -> Void) {
+    // The knob only invokes the closure for edits made by the user, not for changes from presets or host automation.
+    self.gainStore = Store(initialState: KnobFeature.State(parameter: gain)) {
+      KnobFeature { _ in userChangedValue() }
+    }
   }
 
   var body: some View {
