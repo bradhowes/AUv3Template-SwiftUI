@@ -938,7 +938,7 @@
 			repositoryURL = "https://github.com/bradhowes/DSPHeaders";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.1.0;
+				minimumVersion = 2.1.2;
 			};
 		};
 		BD33C9F52E36C750003EE137 /* XCRemoteSwiftPackageReference "auv3-support" */ = {
@@ -946,7 +946,7 @@
 			repositoryURL = "https://github.com/bradhowes/auv3-support";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.0.0;
+				minimumVersion = 3.1.5;
 			};
 		};
 		BDF59A172E2852720093A134 /* XCRemoteSwiftPackageReference "AUv3Controls" */ = {
@@ -954,7 +954,7 @@
 			repositoryURL = "https://github.com/bradhowes/AUv3Controls";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
+				minimumVersion = 1.7.2;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

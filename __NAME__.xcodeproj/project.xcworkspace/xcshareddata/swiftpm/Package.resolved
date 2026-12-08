@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/bradhowes/auv3-support",
       "state" : {
-        "revision" : "09f8307c94b6c8849add4176e22ebc6d653c568c",
-        "version" : "3.1.2"
+        "revision" : "f05fa64b013bb99ace64086bfe644f4838123e4f",
+        "version" : "3.1.5"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/bradhowes/AUv3Controls",
       "state" : {
-        "revision" : "1836a80c182cf9b046d0b463f9ff24f777fb8ef4",
-        "version" : "1.2.1"
+        "revision" : "9150f34e58a596512c227a658e5100652c486720",
+        "version" : "1.7.2"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/bradhowes/brh-segmented-control",
       "state" : {
-        "revision" : "e4875d67fe2a668dcc7224c89ee49dd015f7f00d",
-        "version" : "1.0.9"
+        "revision" : "afcb217ade5f68f2a366c9a6c5a5eeeec1791ad6",
+        "version" : "1.0.11"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/bradhowes/DSPHeaders",
       "state" : {
-        "revision" : "7c041459d7d3ee052eb5ecc527f43eda8e941cd2",
-        "version" : "2.1.0"
+        "revision" : "8e1aa432582cd798194af031a4604d3fe146236d",
+        "version" : "2.1.2"
       }
     },
     {

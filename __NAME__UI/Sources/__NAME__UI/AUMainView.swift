@@ -31,7 +31,7 @@ public struct AUMainView: View {
           .frame(maxWidth: knobWidth)
       }
       .knobValueEditor()
-      .auv3ControlsTheme(Theme(colorScheme: colorScheme))
+      .auv3ControlsTheme(Theme())
     }
   }
 }
